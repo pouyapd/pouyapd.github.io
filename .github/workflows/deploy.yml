@@ -52,6 +52,21 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || format('{0}/', steps.pages.outputs.base_url) }}
 
+      # https://pouyapd.github.io/GroundedAI/ is the address of an older, frozen project demo. Its
+      # repository was renamed, and Pages does not redirect the address of a renamed project site, so
+      # this user site serves the same files there. The archive is attached to a frozen release and
+      # pinned by SHA-256; if it cannot be fetched the deployment stops and the live site stays as it is.
+      - name: Add the frozen GroundedAI demo at /GroundedAI/
+        env:
+          DEMO_URL: https://github.com/pouyapd/GroundedAI/releases/download/groundedai-final/groundedai-demo-site.tar.gz
+          DEMO_SHA256: a5e7a1c1ea40069d1a11bd638c66bf13fa0314f4b0d2354c55a201197665bc1f
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/demo.tar.gz" "$DEMO_URL"
+          echo "$DEMO_SHA256  $RUNNER_TEMP/demo.tar.gz" | sha256sum --check
+          mkdir dist/GroundedAI
+          tar -xzf "$RUNNER_TEMP/demo.tar.gz" -C dist/GroundedAI
+          test -f dist/GroundedAI/index.html
+
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

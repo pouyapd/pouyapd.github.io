@@ -180,7 +180,7 @@ SITE_URL=https://www.example.com/ npm run build                 # → base "/"
 
 ### This site: `https://pouyapd.github.io/`
 
-It is deployed as the GitHub **user site** (repository `pouyapd/pouyapd.github.io`, branch `main`, Pages source: GitHub Actions), so it lives at the root: base path `/`, `SITE_URL` `https://pouyapd.github.io/` (filled in by the workflow). Project sites of the same account keep their own paths (`https://pouyapd.github.io/GroundedAI/`); a project repository named like one of this site's folders (`work`, `media`, `assets`, `brand`, `og`) would take that path over, so don't create one.
+It is deployed as the GitHub **user site** (repository `pouyapd/pouyapd.github.io`, branch `main`, Pages source: GitHub Actions), so it lives at the root: base path `/`, `SITE_URL` `https://pouyapd.github.io/` (filled in by the workflow). Project sites of the same account keep their own paths (for example `https://pouyapd.github.io/DocStress/`). One path is different: `https://pouyapd.github.io/GroundedAI/` is a frozen demo whose repository was renamed to `DocStress`, so the deploy workflow of this site adds its files at `/GroundedAI/` (they are not in this repository and not in a local `dist/`). Never create a repository named `GroundedAI`: it would take that path over and end GitHub's redirect to `DocStress`. In the same way, a project repository named like one of this site's folders (`work`, `media`, `assets`, `brand`, `og`) would take that path over, so don't create one.
 
 ### Moving to a custom domain (planned: `pdesign.studio`)
 
@@ -190,7 +190,7 @@ Nothing below has been done; it needs the domain to be bought first.
 2. **DNS** at the registrar — apex `pdesign.studio`: `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and `AAAA` `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`); `www`: `CNAME` to `pouyapd.github.io`. Remove any other A/ALIAS records for the apex.
 3. **Repository → Settings → Pages → Custom domain:** `pdesign.studio`. With the GitHub Actions source no `CNAME` file is needed (GitHub ignores it); the setting lives in the repository. Wait for the DNS check, then tick **Enforce HTTPS** once the certificate is issued (can take up to a day).
 4. **Re-run the workflow.** `configure-pages` then reports the custom domain, so canonical, Open Graph, sitemap, robots.txt and manifest all switch to `https://pdesign.studio/` — no code changes. (Or pin it with the repository variable `SITE_URL=https://pdesign.studio/`.)
-5. **Redirects:** GitHub redirects `pouyapd.github.io/...` to the custom domain, path kept. Note that a custom domain on a *user* site also moves the account's project sites without their own domain: GroundedAI would be served at `https://pdesign.studio/GroundedAI/`.
+5. **Redirects:** GitHub redirects `pouyapd.github.io/...` to the custom domain, path kept. Note that a custom domain on a *user* site also moves the account's project sites without their own domain: the demos would be served at `https://pdesign.studio/DocStress/` and `https://pdesign.studio/GroundedAI/`.
 6. **Search Console:** add `pdesign.studio` as a Domain property (DNS verification), submit `https://pdesign.studio/sitemap.xml`, and keep the old property; the redirects carry existing links over.
 
 
